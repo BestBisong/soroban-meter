@@ -1,0 +1,17 @@
+{
+  "name": "@soroban-meter/rpc",
+  "version": "0.1.0",
+  "description": "Minimal Soroban RPC client for simulateTransaction, with retries and timeouts.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}

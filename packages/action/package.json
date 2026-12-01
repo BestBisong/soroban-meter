@@ -1,0 +1,8 @@
+{
+  "name": "@soroban-meter/action",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Composite GitHub Action that runs meter in CI and writes a diff summary.",
+  "license": "MIT",
+  "type": "module"
+}

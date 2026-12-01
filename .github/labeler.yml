@@ -1,0 +1,15 @@
+"module:core":
+  - changed-files:
+      - any-glob-to-any-file: "packages/core/**"
+"module:rpc":
+  - changed-files:
+      - any-glob-to-any-file: "packages/rpc/**"
+"module:report":
+  - changed-files:
+      - any-glob-to-any-file: "packages/report/**"
+"module:cli":
+  - changed-files:
+      - any-glob-to-any-file: "packages/cli/**"
+"module:action":
+  - changed-files:
+      - any-glob-to-any-file: "packages/action/**"

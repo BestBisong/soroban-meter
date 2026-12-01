@@ -1,0 +1,22 @@
+{
+  "name": "@soroban-meter/cli",
+  "version": "0.1.0",
+  "description": "meter: measure Soroban contract resource usage and fail CI on regressions.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "meter": "./bin/meter.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "dependencies": {
+    "@soroban-meter/core": "*",
+    "@soroban-meter/report": "*",
+    "@soroban-meter/rpc": "*"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "soroban-meter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Measure and gate Soroban contract resource usage (CPU, memory, ledger I/O, fees) in CI.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "node scripts/lint.mjs",
+    "test": "node --test",
+    "check:docs": "node scripts/check-docs.mjs",
+    "demo": "node packages/cli/bin/meter.js show fixtures/sample-report.json && node packages/cli/bin/meter.js diff fixtures/sample-report.json fixtures/sample-report-head.json --max-increase 5% || true",
+    "issues:md": "node scripts/gen-issues-md.mjs"
+  }
+}

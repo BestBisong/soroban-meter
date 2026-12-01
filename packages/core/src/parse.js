@@ -1,0 +1,65 @@
+import { decodeResourceTail } from './xdr.js';
+
+function toNumberOrNull(value) {
+  if (value === undefined || value === null || value === '') return null;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+
+const NO_METRICS = {
+  cpuInsns: null,
+  memBytes: null,
+  readBytes: null,
+  writeBytes: null,
+  minResourceFee: null,
+};
+
+/**
+ * Turn the `result` object of a simulateTransaction response into a flat measurement.
+ *
+ * CPU instructions and read/write bytes come from `transactionData`. `cost` is not in the
+ * documented response schema, so it is only used for memory and as a CPU fallback.
+ *
+ * @param {object} result the JSON-RPC `result` field
+ */
+export function parseSimulation(result) {
+  if (result === null || typeof result !== 'object') {
+    throw new TypeError('simulation result must be an object');
+  }
+  const latestLedger = toNumberOrNull(result.latestLedger);
+
+  if (typeof result.error === 'string' && result.error !== '') {
+    return { ok: false, error: result.error, ...NO_METRICS, latestLedger };
+  }
+
+  let tail = null;
+  if (typeof result.transactionData === 'string' && result.transactionData !== '') {
+    try {
+      tail = decodeResourceTail(result.transactionData);
+    } catch {
+      tail = null;
+    }
+  }
+
+  const cost = result.cost !== null && typeof result.cost === 'object' ? result.cost : {};
+  const cpuInsns = tail ? tail.instructions : toNumberOrNull(cost.cpuInsns);
+  if (cpuInsns === null) {
+    return {
+      ok: false,
+      error: 'simulation result contained no resource data',
+      ...NO_METRICS,
+      latestLedger,
+    };
+  }
+
+  return {
+    ok: true,
+    error: null,
+    cpuInsns,
+    memBytes: toNumberOrNull(cost.memBytes),
+    readBytes: tail ? tail.readBytes : null,
+    writeBytes: tail ? tail.writeBytes : null,
+    minResourceFee: toNumberOrNull(result.minResourceFee),
+    latestLedger,
+  };
+}

@@ -1,0 +1,44 @@
+name: soroban-meter
+description: Measure Soroban contract resource usage with simulateTransaction and fail on regressions.
+author: soroban-meter contributors
+inputs:
+  scenarios:
+    description: Path to the scenarios JSON file.
+    required: true
+  baseline:
+    description: Path to a baseline report JSON. When set, the action diffs against it and fails on regressions.
+    required: false
+    default: ''
+  max-increase:
+    description: Largest allowed increase per metric, for example 5%.
+    required: false
+    default: 5%
+  rpc-url:
+    description: Soroban RPC URL. Required for mainnet; testnet has a built-in default.
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - name: Measure
+      shell: bash
+      env:
+        SCENARIOS: ${{ inputs.scenarios }}
+        RPC_URL: ${{ inputs.rpc-url }}
+        METER: ${{ github.action_path }}/../cli/bin/meter.js
+      run: |
+        args=()
+        if [ -n "$RPC_URL" ]; then args+=(--rpc-url "$RPC_URL"); fi
+        node "$METER" run "$SCENARIOS" --out meter-report.json "${args[@]}"
+    - name: Compare with baseline
+      if: ${{ inputs.baseline != '' }}
+      shell: bash
+      env:
+        BASELINE: ${{ inputs.baseline }}
+        MAX_INCREASE: ${{ inputs.max-increase }}
+        METER: ${{ github.action_path }}/../cli/bin/meter.js
+      run: |
+        node "$METER" diff "$BASELINE" meter-report.json --max-increase "$MAX_INCREASE" --markdown | tee -a "$GITHUB_STEP_SUMMARY"

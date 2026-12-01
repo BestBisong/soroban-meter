@@ -1,0 +1,17 @@
+{
+  "name": "@soroban-meter/report",
+  "version": "0.1.0",
+  "description": "Render soroban-meter reports and diffs as plain-text tables and Markdown.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}

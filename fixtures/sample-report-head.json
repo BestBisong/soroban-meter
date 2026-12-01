@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "tool": "soroban-meter",
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "generatedAt": "2026-01-02T00:00:00.000Z",
+  "note": "Synthetic sample data for the demo. It was not measured from a real contract.",
+  "scenarios": [
+    { "name": "token.transfer", "ok": true, "error": null, "cpuInsns": 1832000, "memBytes": 1301200, "readBytes": 1200, "writeBytes": 300, "minResourceFee": 97100, "latestLedger": 2552200 },
+    { "name": "token.mint", "ok": true, "error": null, "cpuInsns": 1350000, "memBytes": 1170000, "readBytes": 980, "writeBytes": 280, "minResourceFee": 79800, "latestLedger": 2552200 },
+    { "name": "vault.deposit", "ok": true, "error": null, "cpuInsns": 3150000, "memBytes": 2411000, "readBytes": 2400, "writeBytes": 640, "minResourceFee": 141500, "latestLedger": 2552200 }
+  ]
+}

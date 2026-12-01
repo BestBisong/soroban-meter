@@ -1,0 +1,28 @@
+name: Feature request
+description: Propose an improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is missing today and who is affected?
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What to do
+      description: The concrete change you propose.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: A checklist a reviewer can verify, including tests.
+      value: |
+        - [ ] 
+        - [ ] Tests cover the change
+    validations:
+      required: true

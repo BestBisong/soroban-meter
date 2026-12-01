@@ -1,0 +1,9 @@
+{
+  "network": "testnet",
+  "scenarios": [
+    {
+      "name": "token.transfer",
+      "transaction": "PASTE_BASE64_TRANSACTION_ENVELOPE_FROM_stellar_contract_invoke_--build-only"
+    }
+  ]
+}
