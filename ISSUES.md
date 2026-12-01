@@ -8,87 +8,87 @@ Claim an issue by commenting on it and wait to be assigned. See [CONTRIBUTING.md
 
 ### trivial
 
-- **#1** Add a Measurement typedef for the parseSimulation return value _(enhancement, good first issue)_
-- **#2** parseThreshold accepts hex and exponent notation _(bug)_
-- **#3** Surface restorePreamble in parseSimulation _(enhancement)_
-- **#4** Add an optional meta object to createReport _(enhancement)_
-- **#5** Test that every shipped fixture passes validateReport _(enhancement, good first issue)_
+- **#5** Add a Measurement typedef for the parseSimulation return value _(enhancement, good first issue)_
+- **#6** parseThreshold accepts hex and exponent notation _(bug)_
+- **#7** Surface restorePreamble in parseSimulation _(enhancement)_
+- **#8** Add an optional meta object to createReport _(enhancement)_
+- **#9** Test that every shipped fixture passes validateReport _(enhancement, good first issue)_
 
 ### medium
 
-- **#6** Validate metric field types in validateReport _(enhancement)_
-- **#7** Report scenarios that already failed in the baseline _(enhancement)_
-- **#8** Allow per-metric thresholds in diffReports _(enhancement)_
-- **#9** Add a minimum absolute change (minDelta) to diffReports _(enhancement)_
+- **#10** Validate metric field types in validateReport _(enhancement)_
+- **#11** Report scenarios that already failed in the baseline _(enhancement)_
+- **#12** Allow per-metric thresholds in diffReports _(enhancement)_
+- **#13** Add a minimum absolute change (minDelta) to diffReports _(enhancement)_
 
 ### high
 
-- **#10** Count read-only and read-write footprint entries by decoding LedgerFootprint _(enhancement)_
+- **#14** Count read-only and read-write footprint entries by decoding LedgerFootprint _(enhancement)_
 
 ## module:rpc
 
 ### trivial
 
-- **#11** Add a futurenet preset to NETWORKS _(enhancement, good first issue)_
-- **#12** Include a response snippet in the invalid JSON error _(enhancement)_
-- **#13** Validate timeoutMs, retries and retryDelayMs in simulateTransaction _(bug)_
-- **#14** Add jitter to the retry backoff _(enhancement)_
-- **#15** Test the timeout path of simulateTransaction _(enhancement, good first issue)_
+- **#15** Add a futurenet preset to NETWORKS _(enhancement, good first issue)_
+- **#16** Include a response snippet in the invalid JSON error _(enhancement)_
+- **#17** Validate timeoutMs, retries and retryDelayMs in simulateTransaction _(bug)_
+- **#18** Add jitter to the retry backoff _(enhancement)_
+- **#19** Test the timeout path of simulateTransaction _(enhancement, good first issue)_
 
 ### medium
 
-- **#16** Honor Retry-After on HTTP 429 _(enhancement)_
-- **#17** Allow custom HTTP headers for RPC providers _(enhancement)_
-- **#18** Add a getLatestLedger helper _(enhancement)_
+- **#20** Honor Retry-After on HTTP 429 _(enhancement)_
+- **#21** Allow custom HTTP headers for RPC providers _(enhancement)_
+- **#22** Add a getLatestLedger helper _(enhancement)_
 
 ## module:report
 
 ### trivial
 
-- **#19** Escape pipes in scenario names in Markdown tables _(bug, good first issue)_
-- **#20** formatPct prints -0.0% for tiny decreases _(bug)_
-- **#21** Add status icons to the Markdown diff table _(enhancement)_
-- **#22** Truncate long error messages in renderReportTable _(enhancement)_
-- **#23** Add golden-file tests for renderReportMarkdown _(enhancement, good first issue)_
+- **#23** Escape pipes in scenario names in Markdown tables _(bug, good first issue)_
+- **#24** formatPct prints -0.0% for tiny decreases _(bug)_
+- **#25** Add status icons to the Markdown diff table _(enhancement)_
+- **#26** Truncate long error messages in renderReportTable _(enhancement)_
+- **#27** Add golden-file tests for renderReportMarkdown _(enhancement, good first issue)_
 
 ### medium
 
-- **#24** Add renderReportCsv _(enhancement)_
-- **#25** Sort diff rows by severity _(enhancement)_
+- **#28** Add renderReportCsv _(enhancement)_
+- **#29** Sort diff rows by severity _(enhancement)_
 
 ### high
 
-- **#26** Render diffs as a self-contained HTML page _(enhancement)_
+- **#30** Render diffs as a self-contained HTML page _(enhancement)_
 
 ## module:cli
 
 ### trivial
 
-- **#27** Add --allow-failures to meter run _(enhancement)_
-- **#28** Colorize status in text output _(enhancement)_
-- **#29** Detect the placeholder transaction from the example scenarios file _(enhancement, good first issue)_
-- **#30** Test the added and removed scenario output of meter diff _(enhancement, good first issue)_
+- **#31** Add --allow-failures to meter run _(enhancement)_
+- **#32** Colorize status in text output _(enhancement)_
+- **#33** Detect the placeholder transaction from the example scenarios file _(enhancement, good first issue)_
+- **#34** Test the added and removed scenario output of meter diff _(enhancement, good first issue)_
 
 ### medium
 
-- **#31** Support per-command help _(enhancement)_
-- **#32** Add --concurrency to meter run _(enhancement)_
-- **#33** Add --json to meter diff _(enhancement)_
-- **#34** Add a meter init command _(enhancement)_
-- **#35** Expand ${ENV} variables in rpcUrl _(enhancement)_
+- **#35** Support per-command help _(enhancement)_
+- **#36** Add --concurrency to meter run _(enhancement)_
+- **#37** Add --json to meter diff _(enhancement)_
+- **#38** Add a meter init command _(enhancement)_
+- **#39** Expand ${ENV} variables in rpcUrl _(enhancement)_
 
 ### high
 
-- **#36** Add meter build to create scenario transactions with stellar-cli _(enhancement)_
+- **#40** Add meter build to create scenario transactions with stellar-cli _(enhancement)_
 
 ## module:action
 
 ### trivial
 
-- **#37** Add a full workflow example to docs/module-action.md _(enhancement, good first issue)_
-- **#38** Upload meter-report.json as a workflow artifact _(enhancement)_
-- **#39** Forward a metrics input to meter diff _(enhancement)_
+- **#41** Add a full workflow example to docs/module-action.md _(enhancement, good first issue)_
+- **#42** Upload meter-report.json as a workflow artifact _(enhancement)_
+- **#43** Forward a metrics input to meter diff _(enhancement)_
 
 ### high
 
-- **#40** Post the diff as a pull request comment _(enhancement)_
+- **#44** Post the diff as a pull request comment _(enhancement)_
