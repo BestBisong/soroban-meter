@@ -94,3 +94,10 @@ test('resolveRpcUrl prefers an explicit URL and requires one for mainnet', () =>
   assert.throws(() => resolveRpcUrl({ network: 'mainnet' }), RangeError);
   assert.throws(() => resolveRpcUrl({ network: 'nope' }), RangeError);
 });
+
+test('resolveRpcUrl rejects inherited object property names', () => {
+  assert.throws(
+    () => resolveRpcUrl({ network: 'toString' }),
+    (error) => error instanceof RangeError && /unknown network "toString"/.test(error.message),
+  );
+});

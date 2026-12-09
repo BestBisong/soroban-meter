@@ -17,10 +17,10 @@ export const NETWORKS = {
  */
 export function resolveRpcUrl({ network = 'testnet', rpcUrl = null } = {}) {
   if (rpcUrl) return rpcUrl;
-  const preset = NETWORKS[network];
-  if (!preset) {
+  if (!Object.hasOwn(NETWORKS, network)) {
     throw new RangeError(`unknown network "${network}" (known: ${Object.keys(NETWORKS).join(', ')})`);
   }
+  const preset = NETWORKS[network];
   if (!preset.rpcUrl) {
     throw new RangeError(`network "${network}" has no public RPC preset; pass an RPC URL explicitly`);
   }
