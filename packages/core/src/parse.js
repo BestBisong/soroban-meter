@@ -17,6 +17,20 @@ const NO_METRICS = {
 };
 
 /**
+ * One measured call. When `ok` is false every resource field is `null`.
+ *
+ * @typedef {object} Measurement
+ * @property {boolean} ok true when the simulation succeeded and reported resource data.
+ * @property {string|null} error why the call could not be measured; `null` when `ok`.
+ * @property {number|null} cpuInsns CPU instructions. Never `null` when `ok`.
+ * @property {number|null} memBytes memory in bytes, from `cost`; `null` when the RPC does not return it.
+ * @property {number|null} readBytes bytes read from disk-backed ledger entries; `null` without `transactionData`.
+ * @property {number|null} writeBytes bytes written to the ledger; `null` without `transactionData`.
+ * @property {number|null} minResourceFee minimum resource fee in stroops; `null` when missing.
+ * @property {number|null} latestLedger the ledger the simulation ran against; `null` when missing.
+ */
+
+/**
  * Turn the `result` object of a simulateTransaction response into a flat measurement.
  *
  * CPU instructions, read/write bytes and footprint entry counts come from `transactionData`.
@@ -24,6 +38,7 @@ const NO_METRICS = {
  * documented response schema, so it is only used for memory and as a CPU fallback.
  *
  * @param {object} result the JSON-RPC `result` field
+ * @returns {Measurement}
  */
 export function parseSimulation(result) {
   if (result === null || typeof result !== 'object') {
