@@ -18,6 +18,7 @@ Package `@soroban-meter/rpc` in `packages/rpc`. The only package that uses the n
 - Not retried: other HTTP errors, JSON-RPC errors, invalid JSON, missing `result`.
 - `instructionLeeway` is sent as `resourceConfig.instructionLeeway` only when you set it.
 - `fetchImpl` lets tests inject a fake `fetch`.
+- Network names are matched only against the exported presets; inherited object property names are unknown networks.
 
 ## Tests
 
