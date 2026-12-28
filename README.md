@@ -1,9 +1,19 @@
+<p align="center">
+  <img src="docs/assets/banner.svg" width="100%" alt="soroban-meter: measure what each Soroban contract call costs. Bars rise toward a dashed limit line. Bar 87 just fits under it, and bar 88 crosses it. Illustration, not to scale.">
+</p>
+
+<p align="center">
+  <a href="https://github.com/soroban-meter-labs/soroban-meter/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/soroban-meter-labs/soroban-meter/ci.yml?branch=main&amp;style=for-the-badge&amp;label=CI" height="20" alt="CI status"></a>
+  <a href="https://github.com/soroban-meter-labs/soroban-meter/releases"><img src="https://img.shields.io/github/v/release/soroban-meter-labs/soroban-meter?include_prereleases&amp;style=for-the-badge&amp;label=release" height="20" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-57606a?style=for-the-badge" height="20" alt="License: MIT"></a>
+  <a href="https://github.com/soroban-meter-labs/soroban-meter/blob/main/docs/faq.md"><img src="https://img.shields.io/badge/status-early%20%C2%B7%20testnet%20only-d8431f?style=for-the-badge" height="20" alt="Status: early, testnet only"></a>
+  <a href="docs/tutorial-testnet.md"><img src="https://img.shields.io/badge/tutorial-testnet-2c6e3b?style=for-the-badge" height="20" alt="Tutorial: measure a contract on testnet"></a>
+  <a href="https://github.com/soroban-meter-labs/soroban-meter/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"><img src="https://img.shields.io/github/issues/soroban-meter-labs/soroban-meter/good%20first%20issue?style=for-the-badge&amp;label=good%20first%20issues&amp;color=7057ff" height="20" alt="Open good first issues"></a>
+</p>
+
 # soroban-meter
 
 **Measure what each Soroban contract call costs (CPU instructions, ledger I/O, fees) and fail CI when a change makes it more expensive.** It complements the official [stellar-cli](https://developers.stellar.org/docs/tools/cli/stellar-cli) and Stellar RPC: they build and simulate, soroban-meter records the numbers and compares them over time. It does not replace either.
-
-[![CI](https://github.com/soroban-meter-labs/soroban-meter/actions/workflows/ci.yml/badge.svg)](https://github.com/soroban-meter-labs/soroban-meter/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Soroban contracts run under hard resource limits, and fees follow resource use. A small refactor can push a function over a limit or double its fee, and teams usually find out late. soroban-meter turns the RPC's `simulateTransaction` result into a small JSON report, and `meter diff` compares two reports and exits non-zero on a regression.
 
