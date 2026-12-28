@@ -65,7 +65,7 @@ See [how soroban-meter compares with other tools](docs/comparison.md).
 
 There is one maintainer, so these are targets and not guarantees:
 
-- First reply to a new issue or pull request within 3 days
+- First reply to a new issue or pull request within 5 business days
 - Review of a ready pull request within 5 days
 - Security reports: see [SECURITY.md](SECURITY.md)
 
