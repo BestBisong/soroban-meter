@@ -46,6 +46,6 @@ Modules talk to each other only through their `src/index.js` exports.
 
 ## Reviews
 
-The project has one maintainer, [@frankrichard99](https://github.com/frankrichard99), who reviews and merges every pull request. The aim is a first reply within 5 business days and a review of a ready pull request within 5 days. Please respond to review comments promptly.
+The project has one maintainer, [@frankrichard99](https://github.com/frankrichard99), who reviews and merges every pull request. The aim is a first reply within 24 to 48 hours and a review of a ready pull request within 24 to 48 hours. Please respond to review comments promptly.
 
 By contributing you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
