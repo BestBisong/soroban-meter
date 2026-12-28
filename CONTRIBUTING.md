@@ -32,7 +32,7 @@ Modules talk to each other only through their `src/index.js` exports.
 ## Picking an issue
 
 1. Browse open issues. Labels give the module (`module:*`), effort (`trivial`, `medium`, `high`) and type (`bug`, `enhancement`). `good first issue` marks the easiest starting points. [ISSUES.md](ISSUES.md) lists them all.
-2. **Comment on the issue to claim it and wait to be assigned** before you start. If the issue is part of a Drips Wave, also apply through the Drips Wave app.
+2. **Comment on the issue to claim it and wait to be assigned** before you start.
 3. If you go quiet for several days the issue may be reassigned. A short update is always welcome.
 
 ## Pull requests
