@@ -29,6 +29,9 @@ export function renderDiffMarkdown(diff) {
     `Threshold: ${typeof diff.maxIncreasePct === 'number' ? `+${diff.maxIncreasePct}%` : 'per metric'} on ${diff.metrics.join(', ')}`,
     '',
   ];
+  if (diff.networkMismatch) {
+    lines.push(`> **Warning:** the reports come from different networks (${escapeCell(diff.networks[0])} and ${escapeCell(diff.networks[1])}), so the numbers are not comparable.`, '');
+  }
   if (diff.nothingCompared) lines.push('The reports have no scenario in common. Check the baseline and the scenario names.', '');
   if (diff.rows.length > 0) {
     lines.push('| Scenario | Metric | Base | Head | Change | Max increase | Status |', '| --- | --- | ---: | ---: | ---: | ---: | --- |');
