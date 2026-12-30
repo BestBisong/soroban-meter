@@ -4,6 +4,9 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 
 ## [Unreleased]
 
+### Added
+- `cli`: `meter build <spec.json>` writes a scenarios file by running `stellar contract invoke --build-only` for each entry, without a shell (#40).
+
 ### Fixed
 - `rpc`: throw `RpcError` when a JSON response parses to `null` or another non-object value (#98).
 
