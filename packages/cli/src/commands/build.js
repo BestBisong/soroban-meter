@@ -1,3 +1,7 @@
+import { parseArgs } from 'node:util';
+import { resolve } from 'node:path';
+import { writeFileSync } from 'node:fs';
+import { runBuild } from '../build-transaction.js';
 import { UsageError } from '../errors.js';
 import { readJson } from '../io.js';
 
@@ -53,4 +57,40 @@ export function invokeArgs(spec, entry) {
     args.push(`--${name}`, typeof value === 'string' ? value : JSON.stringify(value));
   }
   return args;
+}
+
+export async function buildCommand(args, io) {
+  let parsed;
+  try {
+    parsed = parseArgs({
+      args,
+      allowPositionals: true,
+      options: { out: { type: 'string', default: 'meter.scenarios.json' } },
+    });
+  } catch (error) {
+    throw new UsageError(error.message);
+  }
+  const { values, positionals } = parsed;
+  if (positionals.length !== 1) throw new UsageError('usage: meter build <spec.json> [--out meter.scenarios.json]');
+
+  const specPath = resolve(io.cwd, positionals[0]);
+  const outPath = resolve(io.cwd, values.out);
+  if (outPath === specPath) throw new UsageError('--out must not be the spec file');
+  const spec = loadSpec(specPath);
+
+  const scenarios = [];
+  for (const entry of spec.scenarios) {
+    const transaction = await runBuild([...spec.command, ...invokeArgs(spec, entry)], {
+      cwd: io.cwd,
+      retryDelayMs: io.retryDelayMs,
+      label: `for "${entry.name}"`,
+    });
+    io.stderr.write(`${entry.name}: built\n`);
+    scenarios.push({ name: entry.name, transaction });
+  }
+
+  // Written only when every scenario was built, so a failure leaves an existing file alone.
+  writeFileSync(outPath, `${JSON.stringify({ network: spec.network, scenarios }, null, 2)}\n`);
+  io.stdout.write(`wrote ${scenarios.length} scenario(s) to ${values.out}\n`);
+  return 0;
 }
