@@ -31,3 +31,11 @@ test('no action is older in the Action than in the workflows', () => {
     assert.equal(major, newest, `${name} is @v${major} in action.yml but @v${newest} in the workflows`);
   }
 });
+
+test('Dependabot checks the github-actions used by packages/action', () => {
+  const entries = read('.github/dependabot.yml').split(/^\s*- package-ecosystem:/m).slice(1);
+  const entry = entries.find((text) => /^\s*directory:\s*\/packages\/action\s*$/m.test(text));
+  assert.ok(entry, 'no Dependabot entry for /packages/action');
+  assert.match(entry, /^\s*github-actions\s*$/m);
+  assert.match(entry, /interval:\s*weekly/);
+});
