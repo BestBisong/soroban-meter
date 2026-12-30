@@ -27,7 +27,7 @@ Use a released version as shown, so that a later change cannot break your workfl
 
 ## Tests
 
-`node --test packages/action/test` checks the shape of `action.yml`.
+`node --test packages/action/test` checks the shape of `action.yml`, that its actions are on the same major versions as the workflows, and that Dependabot watches the folder.
 
 ## Requirements
 
