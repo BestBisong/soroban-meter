@@ -4,6 +4,9 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 
 ## [Unreleased]
 
+### Added
+- `core`: `diffReports` returns `networks` and `networkMismatch`; `meter diff` and the Markdown diff warn when the reports come from different networks (#56).
+
 ### Fixed
 - `rpc`: throw `RpcError` when a JSON response parses to `null` or another non-object value (#98).
 
