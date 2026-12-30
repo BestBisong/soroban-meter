@@ -4,6 +4,9 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 
 ## [Unreleased]
 
+### Added
+- `action`: a `capacity` input runs `meter capacity`, fails the job when a call no longer fits and writes the result to the job summary (#84).
+
 ### Fixed
 - `rpc`: throw `RpcError` when a JSON response parses to `null` or another non-object value (#98).
 
