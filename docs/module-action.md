@@ -10,6 +10,7 @@
 | `baseline` | no | empty | Path to a baseline report. When set, the job fails on regressions. |
 | `max-increase` | no | `5%` | Largest allowed increase per metric. |
 | `rpc-url` | no | empty | Required for mainnet; testnet has a built-in default. |
+| `capacity` | no | empty | Path to a [capacity file](capacity.md). When set, the job fails if `meter capacity` exits with a code other than 0, and the result is added to the job summary. |
 
 The measured report is written to `meter-report.json` in the workspace.
 
