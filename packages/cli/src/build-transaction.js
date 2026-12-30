@@ -34,7 +34,7 @@ export async function runBuild(command, { cwd, retryDelayMs = 1000, label }) {
     try {
       return await buildOnce(command, cwd, label);
     } catch (error) {
-      if (attempt === ATTEMPTS) throw error;
+      if (attempt === ATTEMPTS || error.missingProgram) throw error;
       await sleep(retryDelayMs * attempt);
     }
   }
@@ -43,6 +43,13 @@ export async function runBuild(command, { cwd, retryDelayMs = 1000, label }) {
 function buildOnce([program, ...args], cwd, label) {
   return new Promise((resolve, reject) => {
     execFile(program, args, { cwd, timeout: TIMEOUT_MS, windowsHide: true }, (error, stdout, stderr) => {
+      if (error?.code === 'ENOENT') {
+        // Retrying cannot help when the program does not exist.
+        const missing = new UsageError(`build command "${program}" was not found: install it (for stellar-cli see https://developers.stellar.org/docs/tools/cli) or check the path`);
+        missing.missingProgram = true;
+        reject(missing);
+        return;
+      }
       if (error) {
         const detail = stderr.trim().split(/\r?\n/).pop() || (error.killed ? 'timed out' : error.code);
         reject(new UsageError(`build command "${program}" failed ${label}: ${detail}`));
