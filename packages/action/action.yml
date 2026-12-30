@@ -17,6 +17,10 @@ inputs:
     description: Soroban RPC URL. Required for mainnet; testnet has a built-in default.
     required: false
     default: ''
+  capacity:
+    description: Path to a capacity file. When set, the action runs meter capacity and fails if a call no longer fits. Empty skips it.
+    required: false
+    default: ''
 runs:
   using: composite
   steps:
@@ -46,3 +50,26 @@ runs:
         METER: ${{ github.action_path }}/../cli/bin/meter.js
       run: |
         node "$METER" diff "$BASELINE" meter-report.json --max-increase "$MAX_INCREASE" --markdown | tee -a "$GITHUB_STEP_SUMMARY"
+    - name: Check capacity
+      # !cancelled(): a regression in the comparison should not hide the capacity result.
+      if: ${{ !cancelled() && inputs.capacity != '' }}
+      shell: bash
+      env:
+        CAPACITY: ${{ inputs.capacity }}
+        RPC_URL: ${{ inputs.rpc-url }}
+        METER: ${{ github.action_path }}/../cli/bin/meter.js
+      run: |
+        args=()
+        if [ -n "$RPC_URL" ]; then args+=(--rpc-url "$RPC_URL"); fi
+        # Keep the exit code, so the job still fails after the summary is written.
+        status=0
+        node "$METER" capacity "$CAPACITY" "${args[@]}" > meter-capacity.txt || status=$?
+        cat meter-capacity.txt
+        {
+          echo '### soroban-meter capacity'
+          echo
+          echo '```text'
+          cat meter-capacity.txt
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
+        exit "$status"

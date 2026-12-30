@@ -10,6 +10,7 @@
 | `baseline` | no | empty | Path to a baseline report. When set, the job fails on regressions. |
 | `max-increase` | no | `5%` | Largest allowed increase per metric. |
 | `rpc-url` | no | empty | Required for mainnet; testnet has a built-in default. |
+| `capacity` | no | empty | Path to a [capacity file](capacity.md). When set, the job fails if `meter capacity` exits with a code other than 0, and the result is added to the job summary. |
 
 The measured report is written to `meter-report.json` in the workspace.
 
@@ -24,6 +25,17 @@ The measured report is written to `meter-report.json` in the workspace.
 ```
 
 Use a released version as shown, so that a later change cannot break your workflow. `@main` gives you the newest code.
+
+## Checking capacity
+
+```yaml
+- uses: soroban-meter-labs/soroban-meter/packages/action@main
+  with:
+    scenarios: meter.scenarios.json
+    capacity: meter.capacity.json
+```
+
+Each entry's `build` command runs on the runner, so it usually needs stellar-cli installed in an earlier step, and an identity it can build with. A capacity file is a list of commands: do not run one that comes from an untrusted pull request in a job that has secrets, for example on `pull_request_target`.
 
 ## Tests
 

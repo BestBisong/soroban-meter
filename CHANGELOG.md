@@ -5,6 +5,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 ## [Unreleased]
 
 ### Added
+- `action`: a `capacity` input runs `meter capacity`, fails the job when a call no longer fits and writes the result to the job summary (#84).
 - `core`: `diffReports` returns `networks` and `networkMismatch`; `meter diff` and the Markdown diff warn when the reports come from different networks (#56).
 ### Changed
 - `action`: uses `actions/setup-node@v7` like the workflows, and Dependabot now checks `packages/action` every week (#112).
