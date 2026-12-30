@@ -4,6 +4,14 @@ updates:
     directory: /
     schedule:
       interval: weekly
+  # The composite Action users run. Its own `uses:` lines are not covered by
+  # the root entry above, so it gets an entry of its own.
+  - package-ecosystem: github-actions
+    directory: /packages/action
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: 'chore(action)'
   - package-ecosystem: cargo
     directory: /examples/payout
     schedule:

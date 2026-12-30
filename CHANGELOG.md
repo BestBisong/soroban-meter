@@ -4,6 +4,9 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 
 ## [Unreleased]
 
+### Changed
+- `action`: uses `actions/setup-node@v7` like the workflows, and Dependabot now checks `packages/action` every week (#112).
+
 ### Fixed
 - `rpc`: throw `RpcError` when a JSON response parses to `null` or another non-object value (#98).
 
