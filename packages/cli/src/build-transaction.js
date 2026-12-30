@@ -16,10 +16,23 @@ const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
  * @param {{ cwd: string, retryDelayMs?: number }} options
  * @returns {Promise<string>}
  */
-export async function buildTransaction(command, size, { cwd, retryDelayMs = 1000 }) {
+export async function buildTransaction([program, ...args], size, { cwd, retryDelayMs = 1000 }) {
+  const filled = args.map((arg) => arg.replaceAll('{size}', String(size)));
+  return runBuild([program, ...filled], { cwd, retryDelayMs, label: `at size ${size}` });
+}
+
+/**
+ * Run a build command as it is and return the base64 transaction it prints, with the same
+ * rules as `buildTransaction`: no shell, a timeout and up to 3 attempts.
+ *
+ * @param {string[]} command program followed by its arguments
+ * @param {{ cwd: string, retryDelayMs?: number, label: string }} options `label` ends error messages, for example "at size 5"
+ * @returns {Promise<string>}
+ */
+export async function runBuild(command, { cwd, retryDelayMs = 1000, label }) {
   for (let attempt = 1; ; attempt += 1) {
     try {
-      return await buildOnce(command, size, cwd);
+      return await buildOnce(command, cwd, label);
     } catch (error) {
       if (attempt === ATTEMPTS) throw error;
       await sleep(retryDelayMs * attempt);
@@ -27,18 +40,17 @@ export async function buildTransaction(command, size, { cwd, retryDelayMs = 1000
   }
 }
 
-function buildOnce([program, ...args], size, cwd) {
-  const filled = args.map((arg) => arg.replaceAll('{size}', String(size)));
+function buildOnce([program, ...args], cwd, label) {
   return new Promise((resolve, reject) => {
-    execFile(program, filled, { cwd, timeout: TIMEOUT_MS, windowsHide: true }, (error, stdout, stderr) => {
+    execFile(program, args, { cwd, timeout: TIMEOUT_MS, windowsHide: true }, (error, stdout, stderr) => {
       if (error) {
         const detail = stderr.trim().split(/\r?\n/).pop() || (error.killed ? 'timed out' : error.code);
-        reject(new UsageError(`build command "${program}" failed at size ${size}: ${detail}`));
+        reject(new UsageError(`build command "${program}" failed ${label}: ${detail}`));
         return;
       }
       const transaction = stdout.trim();
       if (!/^[A-Za-z0-9+/]+={0,2}$/.test(transaction)) {
-        reject(new UsageError(`build command "${program}" did not print only a base64 transaction at size ${size}`));
+        reject(new UsageError(`build command "${program}" did not print only a base64 transaction ${label}`));
         return;
       }
       resolve(transaction);
