@@ -61,6 +61,12 @@ export function diffReports(base, head, {
     }
   }
 
+  // Reports from two networks measure different ledgers and settings, so their
+  // differences mean nothing. This is reported, not failed: `passed` is unchanged.
+  const networks = [base.network ?? null, head.network ?? null];
+  const networkMismatch = networks.every((network) => typeof network === 'string' && network !== '')
+    && networks[0] !== networks[1];
+
   // An empty baseline is a first run, so there is nothing it could have been compared with.
   const nothingCompared = baseByName.size > 0 && removed.length === baseByName.size;
   const regressions = rows.filter((row) => row.status === 'regression');
@@ -71,6 +77,8 @@ export function diffReports(base, head, {
     failed,
     regressions,
     nothingCompared,
+    networks,
+    networkMismatch,
     passed: regressions.length === 0 && failed.length === 0 && !nothingCompared,
     maxIncreasePct,
     minDelta,
