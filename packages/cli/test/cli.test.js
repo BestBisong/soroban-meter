@@ -164,3 +164,11 @@ test('run fails with exit code 2 before any RPC call when the --out directory do
   assert.match(err, /missing[\\/]dir/);
   assert.equal(calls, 0);
 });
+
+test('diff compares a repeated metric once', async () => {
+  const args = ['diff', 'fixtures/sample-report.json', 'fixtures/sample-report-head.json'];
+  const once = await run([...args, '--metrics', 'cpuInsns']);
+  const twice = await run([...args, '--metrics', 'cpuInsns,cpuInsns']);
+  assert.equal(twice.code, once.code);
+  assert.equal(twice.out, once.out);
+});
