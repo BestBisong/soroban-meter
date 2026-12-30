@@ -47,3 +47,31 @@ test('an argument is passed as one value, never through a shell', async () => {
   const args = decode(JSON.parse(readFileSync(out, 'utf8')).scenarios[0].transaction);
   assert.equal(args.at(-1), 'a b; echo $HOME > /tmp/x');
 });
+
+test('a missing stellar program exits 2 with a clear message', async () => {
+  const { spec, out } = setup([{ name: 'x', contract: 'C', function: 'f' }], { command: ['meter-no-such-program'] });
+  const { code, err } = await run(['build', spec, '--out', out]);
+  assert.equal(code, 2);
+  assert.match(err, /"meter-no-such-program" was not found/);
+});
+
+test('a failing build exits 2, names the scenario and writes nothing', async () => {
+  const { spec, out } = setup([{ name: 'broken', contract: 'C', function: 'fail_me' }]);
+  const { code, err } = await run(['build', spec, '--out', out]);
+  assert.equal(code, 2);
+  assert.match(err, /failed for "broken": error: transaction simulation failed/);
+  assert.throws(() => readFileSync(out));
+});
+
+test('an invalid spec exits 2', async () => {
+  for (const [scenarios, message] of [
+    [[{ name: 'x', function: 'f' }], /needs a "contract" id/],
+    [[{ name: 'x', contract: 'C', function: 'f', args: ['a'] }], /"args" must be an object/],
+    [[{ name: 'x', contract: 'C', function: 'f' }, { name: 'x', contract: 'C', function: 'f' }], /duplicate scenario name/],
+  ]) {
+    const { spec, out } = setup(scenarios);
+    const { code, err } = await run(['build', spec, '--out', out]);
+    assert.equal(code, 2);
+    assert.match(err, message);
+  }
+});
