@@ -22,3 +22,12 @@ test('the Action uses the same setup-node major version as CI', () => {
   const ci = majors(read('.github/workflows/ci.yml'));
   assert.equal(action.get('actions/setup-node'), ci.get('actions/setup-node'));
 });
+
+test('no action is older in the Action than in the workflows', () => {
+  const workflows = ['ci.yml', 'smoke.yml'].map((file) => majors(read(`.github/workflows/${file}`)));
+  for (const [name, major] of action) {
+    const newest = Math.max(0, ...workflows.map((w) => w.get(name) ?? 0));
+    if (newest === 0) continue;
+    assert.equal(major, newest, `${name} is @v${major} in action.yml but @v${newest} in the workflows`);
+  }
+});
