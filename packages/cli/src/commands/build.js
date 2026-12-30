@@ -34,3 +34,23 @@ export function loadSpec(path) {
   });
   return { ...spec, command };
 }
+
+/**
+ * The stellar-cli arguments that build one scenario's transaction without sending it.
+ * Strings are passed as they are; numbers, booleans, objects and arrays as JSON, which is
+ * what `stellar contract invoke` expects for those argument types.
+ */
+export function invokeArgs(spec, entry) {
+  const args = [
+    'contract', 'invoke',
+    '--id', entry.contract,
+    '--source-account', entry.source ?? spec.source,
+    '--network', spec.network,
+    '--build-only',
+    '--', entry.function,
+  ];
+  for (const [name, value] of Object.entries(entry.args ?? {})) {
+    args.push(`--${name}`, typeof value === 'string' ? value : JSON.stringify(value));
+  }
+  return args;
+}
