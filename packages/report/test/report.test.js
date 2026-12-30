@@ -101,3 +101,20 @@ test('renderDiffMarkdown says no regressions when the diff passed', () => {
   const out = renderDiffMarkdown({ passed: true, maxIncreasePct: 5, metrics: ['cpuInsns'], rows: [], failed: [], added: [], removed: [] });
   assert.match(out, /no regressions/);
 });
+
+test('renderDiffMarkdown warns when the networks differ', () => {
+  const diff = {
+    passed: true,
+    nothingCompared: false,
+    maxIncreasePct: 5,
+    metrics: ['cpuInsns'],
+    rows: [],
+    failed: [],
+    added: [],
+    removed: [],
+    networks: ['testnet', 'mainnet'],
+    networkMismatch: true,
+  };
+  assert.match(renderDiffMarkdown(diff), /> \*\*Warning:\*\* the reports come from different networks \(testnet and mainnet\)/);
+  assert.doesNotMatch(renderDiffMarkdown({ ...diff, networkMismatch: false }), /Warning/);
+});

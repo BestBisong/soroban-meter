@@ -62,6 +62,8 @@ Valid metrics: `cpuInsns`, `memBytes`, `readBytes`, `writeBytes`, `readOnlyEntri
 
 1. On `main`, run `meter run meter.scenarios.json --out meter.baseline.json` and commit `meter.baseline.json`.
 2. In a pull request, run `meter run meter.scenarios.json --out meter-report.json`, then `meter diff meter.baseline.json meter-report.json --max-increase 5%`.
+
+Measure the baseline and the head on the same network. When both reports name a network and they differ, `meter diff` prints a warning, because the numbers are not comparable. It does not change the exit code.
 3. If a change is meant to cost more, regenerate the baseline in the same pull request so the reviewer can see both the code change and the new numbers.
 
 Reports store a redacted `rpcUrl`: credentials, path, query and fragment are replaced, so `https://rpc.example/v1/KEY` is saved as `https://rpc.example/***`. The hostname is kept. If your provider puts a key in the hostname, do not commit the report. Reports made before this change may still contain the full URL.

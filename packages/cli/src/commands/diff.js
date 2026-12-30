@@ -17,6 +17,9 @@ function loadReport(io, file) {
 
 function renderDiffText(diff) {
   const lines = [];
+  if (diff.networkMismatch) {
+    lines.push(`WARNING: the reports come from different networks (${diff.networks[0]} and ${diff.networks[1]}), so the numbers are not comparable.`);
+  }
   const threshold = typeof diff.maxIncreasePct === 'number'
     ? `+${diff.maxIncreasePct}%`
     : 'per-metric thresholds';
