@@ -60,4 +60,15 @@ runs:
       run: |
         args=()
         if [ -n "$RPC_URL" ]; then args+=(--rpc-url "$RPC_URL"); fi
-        node "$METER" capacity "$CAPACITY" "${args[@]}"
+        # Keep the exit code, so the job still fails after the summary is written.
+        status=0
+        node "$METER" capacity "$CAPACITY" "${args[@]}" > meter-capacity.txt || status=$?
+        cat meter-capacity.txt
+        {
+          echo '### soroban-meter capacity'
+          echo
+          echo '```text'
+          cat meter-capacity.txt
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
+        exit "$status"
