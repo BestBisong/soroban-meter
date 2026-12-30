@@ -15,3 +15,8 @@ test('meter diff warns when the reports come from different networks', async () 
   assert.doesNotMatch(same.out, /different networks/);
   assert.equal(mixed.code, same.code);
 });
+
+test('meter diff --markdown shows the network warning', async () => {
+  const { out } = await run(['diff', file('testnet.json'), file('mainnet.json'), '--markdown']);
+  assert.match(out, /\*\*Warning:\*\*/);
+});
