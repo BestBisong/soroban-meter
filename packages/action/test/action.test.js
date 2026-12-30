@@ -12,7 +12,7 @@ test('action.yml is a composite action', () => {
 });
 
 test('action.yml declares the documented inputs', () => {
-  for (const input of ['scenarios', 'baseline', 'max-increase', 'rpc-url']) {
+  for (const input of ['scenarios', 'baseline', 'max-increase', 'rpc-url', 'capacity']) {
     assert.match(yml, new RegExp(`^  ${input}:$`, 'm'), `missing input ${input}`);
   }
 });
