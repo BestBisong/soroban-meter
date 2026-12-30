@@ -27,10 +27,15 @@ Use a released version as shown, so that a later change cannot break your workfl
 
 ## Tests
 
-`node --test packages/action/test` checks the shape of `action.yml`.
+`node --test packages/action/test` checks the shape of `action.yml`, that its actions are on the same major versions as the workflows, and that Dependabot watches the folder.
 
 ## Requirements
 
 - The action runs `npm install` in its own checkout to link the workspace packages. This downloads nothing else because the project has no runtime dependencies, but the runner needs access to the npm registry configuration it normally has.
+- The Action installs Node.js 22 with `actions/setup-node@v7`, the same major version the project's own workflows use.
 - `permissions: contents: read` is enough. The action does not write to the repository or call the GitHub API.
 - `rpc-url` is required for mainnet. Do not put an API key in a public workflow file; store the URL in a repository secret and pass it as `rpc-url: ${{ secrets.SOROBAN_RPC_URL }}`.
+
+## Keeping the Action up to date
+
+Dependabot checks the `uses:` lines of `packages/action/action.yml` every week, separately from the workflows in `.github/workflows`, and opens pull requests prefixed `chore(action)`. A test fails when an action is on an older major version in `action.yml` than in the workflows, so the two cannot drift apart unnoticed.
