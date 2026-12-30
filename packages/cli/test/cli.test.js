@@ -172,3 +172,10 @@ test('diff compares a repeated metric once', async () => {
   assert.equal(twice.code, once.code);
   assert.equal(twice.out, once.out);
 });
+
+test('diff --markdown does not double a repeated metric', async () => {
+  const args = ['diff', 'fixtures/sample-report.json', 'fixtures/sample-report-head.json', '--markdown', '--max-increase', '0%'];
+  const once = await run([...args, '--metrics', 'cpuInsns,minResourceFee']);
+  const twice = await run([...args, '--metrics', 'cpuInsns, minResourceFee,cpuInsns']);
+  assert.equal(twice.out, once.out);
+});
