@@ -50,3 +50,11 @@ runs:
         METER: ${{ github.action_path }}/../cli/bin/meter.js
       run: |
         node "$METER" diff "$BASELINE" meter-report.json --max-increase "$MAX_INCREASE" --markdown | tee -a "$GITHUB_STEP_SUMMARY"
+    - name: Check capacity
+      if: ${{ inputs.capacity != '' }}
+      shell: bash
+      env:
+        CAPACITY: ${{ inputs.capacity }}
+        METER: ${{ github.action_path }}/../cli/bin/meter.js
+      run: |
+        node "$METER" capacity "$CAPACITY"
