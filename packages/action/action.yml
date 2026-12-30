@@ -17,6 +17,10 @@ inputs:
     description: Soroban RPC URL. Required for mainnet; testnet has a built-in default.
     required: false
     default: ''
+  capacity:
+    description: Path to a capacity file. When set, the action runs meter capacity and fails if a call no longer fits. Empty skips it.
+    required: false
+    default: ''
 runs:
   using: composite
   steps:
