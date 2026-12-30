@@ -34,6 +34,8 @@ Write a capacity file, here `meter.capacity.json`:
 }
 ```
 
+In CI, the GitHub Action runs it when you set its `capacity` input; see [module: action](module-action.md#checking-capacity).
+
 Then run:
 
 ```bash
