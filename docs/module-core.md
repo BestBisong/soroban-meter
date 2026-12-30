@@ -33,7 +33,7 @@ The network limits the total size of the events a transaction emits, and counts 
 
 ## Diff statuses
 
-`regression` (increase above both thresholds), `increased` (up but within the percentage threshold or at most `minDelta`), `unchanged`, `improved`, `n/a` (a value is missing on either side). `maxIncreasePct` values and `minDelta` must be finite, non-negative numbers. A scenario that fails in head fails the whole diff, whether or not it is in the baseline. If no scenario of the baseline is in head, `nothingCompared` is `true` and the diff does not pass. An empty baseline is treated as a first run and passes. A new scenario that fails is listed in both `added` and `failed`.
+`regression` (increase above both thresholds), `increased` (up but within the percentage threshold or at most `minDelta`), `unchanged`, `improved`, `n/a` (a value is missing on either side). `maxIncreasePct` values and `minDelta` must be finite, non-negative numbers. A scenario that fails in head fails the whole diff, whether or not it is in the baseline. If no scenario of the baseline is in head, `nothingCompared` is `true` and the diff does not pass. An empty baseline is treated as a first run and passes. A new scenario that fails is listed in both `added` and `failed`. A metric that appears more than once in `metrics` is compared once, and `metrics` in the result has no repeats.
 
 ## Tests
 
