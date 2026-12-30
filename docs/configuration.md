@@ -30,12 +30,15 @@ stellar contract invoke --id <CONTRACT_ID> --source <IDENTITY> --network testnet
 
 `--build-only` writes the base64 transaction to stdout instead of sending it. Check `stellar contract invoke --help` for the flags in your stellar-cli version.
 
+`meter build spec.json` runs this command for you, once per scenario, and writes the scenarios file; see [the spec file](module-cli.md#spec-file-for-meter-build).
+
 ## Commands
 
 `meter` below stands for `node <path to your clone>/packages/cli/bin/meter.js`; see [install](install.md).
 
 | Command | Options |
 | --- | --- |
+| `meter build <spec.json>` | `--out meter.scenarios.json` (default). The spec file is described in [module: cli](module-cli.md#spec-file-for-meter-build). |
 | `meter run <scenarios.json>` | `--out report.json` (default `meter-report.json`), `--network`, `--rpc-url`, `--leeway N`, `--json` |
 | `meter show <report.json>` | `--markdown` |
 | `meter diff <base.json> <head.json>` | `--max-increase 5%` (default), `--metrics cpuInsns,minResourceFee` (default), `--markdown` |

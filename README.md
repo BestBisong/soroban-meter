@@ -146,19 +146,19 @@ A checked box is in a release unless it says otherwise. [ROADMAP.md](ROADMAP.md)
 - [x] A clear error when the RPC answer is not an object ([#98](https://github.com/soroban-meter-labs/soroban-meter/issues/98)), merged but **not released yet**
 - [ ] Report calls that already failed in the baseline ([#11](https://github.com/soroban-meter-labs/soroban-meter/issues/11))
 - [ ] Check metric types when a report is loaded ([#10](https://github.com/soroban-meter-labs/soroban-meter/issues/10))
-- [ ] Notice reports from different networks ([#56](https://github.com/soroban-meter-labs/soroban-meter/issues/56))
+- [x] Notice reports from different networks ([#56](https://github.com/soroban-meter-labs/soroban-meter/issues/56)), merged but **not released yet**
 - [ ] Publish the CLI to npm (idea)
 
 **v0.2: easier to set up (target: 31 March 2027)**
 
 - [ ] Start a scenarios file with `meter init` ([#38](https://github.com/soroban-meter-labs/soroban-meter/issues/38))
-- [ ] Build transactions with stellar-cli ([#40](https://github.com/soroban-meter-labs/soroban-meter/issues/40))
+- [x] Build transactions with stellar-cli ([#40](https://github.com/soroban-meter-labs/soroban-meter/issues/40)), merged but **not released yet**
 - [ ] JSON output for `meter diff` ([#37](https://github.com/soroban-meter-labs/soroban-meter/issues/37))
 
 **v0.3: clearer results (target: 30 June 2027)**
 
 - [ ] The diff as a pull request comment ([#44](https://github.com/soroban-meter-labs/soroban-meter/issues/44))
-- [ ] Capacity checks from the GitHub Action ([#84](https://github.com/soroban-meter-labs/soroban-meter/issues/84))
+- [x] Capacity checks from the GitHub Action ([#84](https://github.com/soroban-meter-labs/soroban-meter/issues/84)), merged but **not released yet**
 - [ ] Fail when the largest input that fits gets smaller ([#111](https://github.com/soroban-meter-labs/soroban-meter/issues/111))
 
 ## Docs
