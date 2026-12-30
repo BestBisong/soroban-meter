@@ -22,6 +22,8 @@
 | `scenarios[].name` | yes | none | Unique. Used to match scenarios between two reports. |
 | `scenarios[].transaction` | yes | none | Base64 `TransactionEnvelope` with exactly one `invokeHostFunction` operation. |
 
+An optional field may be left out, but a wrong value, `null` included, exits with code 2 before any request is sent.
+
 ### Getting a transaction
 
 ```bash

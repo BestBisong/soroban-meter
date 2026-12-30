@@ -187,3 +187,52 @@ test('diff rejects an unknown metric even when it is repeated', async () => {
     assert.match(err, /--metrics must be a comma-separated list/);
   }
 });
+
+/** Run a scenarios file with these top-level fields and record the RPC requests it leads to. */
+async function runWithFields(fields) {
+  const dir = mkdtempSync(join(tmpdir(), 'meter-'));
+  writeFileSync(join(dir, 's.json'), JSON.stringify({ ...fields, scenarios: [{ name: 'a', transaction: 'AAAA' }] }));
+  const requests = [];
+  const recording = async (url, init) => { requests.push(JSON.parse(init.body)); return okFetch(); };
+  return { ...(await run(['run', 's.json'], { cwd: dir, fetchImpl: recording })), requests };
+}
+
+test('run rejects a wrong instructionLeeway in the scenarios file before any RPC call', async () => {
+  for (const instructionLeeway of ['abc', '5', '', -1, 1.5, null, true, [1]]) {
+    const { code, err, requests } = await runWithFields({ instructionLeeway });
+    const label = JSON.stringify(instructionLeeway);
+    assert.equal(code, 2, label);
+    assert.match(err, /s\.json: "instructionLeeway" must be a non-negative integer/, label);
+    assert.equal(requests.length, 0, label);
+  }
+});
+
+test('run rejects a wrong network in the scenarios file before any RPC call', async () => {
+  for (const network of ['', ' ', 5, null, ['testnet']]) {
+    const { code, err, requests } = await runWithFields({ network });
+    const label = JSON.stringify(network);
+    assert.equal(code, 2, label);
+    assert.match(err, /s\.json: "network" must be a non-empty string/, label);
+    assert.equal(requests.length, 0, label);
+  }
+});
+
+test('run rejects a wrong rpcUrl before any RPC call and never prints its value', async () => {
+  const url = 'https://rpc.example/v1/SECRETKEY';
+  for (const rpcUrl of ['', ' ', 5, null, [url], { url }]) {
+    const { code, out, err, requests } = await runWithFields({ rpcUrl });
+    const label = JSON.stringify(rpcUrl);
+    assert.equal(code, 2, label);
+    assert.match(err, /s\.json: "rpcUrl" must be a non-empty string/, label);
+    assert.doesNotMatch(out + err, /SECRETKEY|rpc\.example/, label);
+    assert.equal(requests.length, 0, label);
+  }
+});
+
+test('run accepts valid optional fields, and an instructionLeeway of zero', async () => {
+  for (const instructionLeeway of [0, 5000]) {
+    const { code, requests } = await runWithFields({ network: 'testnet', rpcUrl: 'http://rpc.test', instructionLeeway });
+    assert.equal(code, 0);
+    assert.equal(requests[0].params.resourceConfig.instructionLeeway, instructionLeeway);
+  }
+});
