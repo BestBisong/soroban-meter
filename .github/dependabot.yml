@@ -10,6 +10,8 @@ updates:
     directory: /packages/action
     schedule:
       interval: weekly
+    commit-message:
+      prefix: 'chore(action)'
   - package-ecosystem: cargo
     directory: /examples/payout
     schedule:
