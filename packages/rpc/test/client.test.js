@@ -61,6 +61,20 @@ test('retries HTTP 503 and then succeeds', async () => {
   assert.equal(calls, 3);
 });
 
+test('retries HTTP 429 and then succeeds', async () => {
+  requests.length = 0;
+  let calls = 0;
+  handler = (_req, res) => {
+    calls += 1;
+    if (calls === 1) return reply(res, 429, {});
+    return reply(res, 200, { result: { latestLedger: 1 } });
+  };
+  const result = await simulateTransaction({ rpcUrl, transaction: 'AAAA', retries: 1, retryDelayMs: 1 });
+  assert.equal(result.latestLedger, 1);
+  assert.equal(requests.length, 2);
+  assert.equal(calls, 2);
+});
+
 test('gives up after the configured number of retries', async () => {
   handler = (_req, res) => reply(res, 500, {});
   await assert.rejects(

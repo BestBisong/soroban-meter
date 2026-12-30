@@ -163,3 +163,20 @@ test('every shipped JSON fixture is a valid report', () => {
     assert.doesNotThrow(() => validateReport(report), fixture);
   }
 });
+
+test('flags reports from different networks without failing the diff', () => {
+  const base = createReport({ network: 'testnet', scenarios: [scenario('a')] });
+  const head = createReport({ network: 'mainnet', scenarios: [scenario('a')] });
+  const diff = diffReports(base, head);
+  assert.equal(diff.networkMismatch, true);
+  assert.deepEqual(diff.networks, ['testnet', 'mainnet']);
+  assert.equal(diff.passed, true);
+});
+
+test('networkMismatch needs two known, different networks', () => {
+  const on = (network) => createReport({ network, scenarios: [scenario('a')] });
+  assert.equal(diffReports(on('testnet'), on('testnet')).networkMismatch, false);
+  assert.equal(diffReports(on(null), on('mainnet')).networkMismatch, false);
+  assert.deepEqual(diffReports(on(null), on('mainnet')).networks, [null, 'mainnet']);
+  assert.equal(diffReports(on('testnet'), on(null)).networkMismatch, false);
+});

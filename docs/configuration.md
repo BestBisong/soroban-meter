@@ -41,7 +41,7 @@ stellar contract invoke --id <CONTRACT_ID> --source <IDENTITY> --network testnet
 | `meter diff <base.json> <head.json>` | `--max-increase 5%` (default), `--metrics cpuInsns,minResourceFee` (default), `--markdown` |
 | `meter capacity <capacity.json>` | `--network`, `--rpc-url`, `--json`. The file is described in [capacity testing](capacity.md). |
 
-Valid metrics: `cpuInsns`, `memBytes`, `readBytes`, `writeBytes`, `readOnlyEntries`, `readWriteEntries`, `eventBytes`, `minResourceFee`.
+Valid metrics: `cpuInsns`, `memBytes`, `readBytes`, `writeBytes`, `readOnlyEntries`, `readWriteEntries`, `eventBytes`, `minResourceFee`. A metric listed more than once is compared once, in the order it first appears.
 
 ## Exit codes
 
@@ -62,6 +62,8 @@ Valid metrics: `cpuInsns`, `memBytes`, `readBytes`, `writeBytes`, `readOnlyEntri
 
 1. On `main`, run `meter run meter.scenarios.json --out meter.baseline.json` and commit `meter.baseline.json`.
 2. In a pull request, run `meter run meter.scenarios.json --out meter-report.json`, then `meter diff meter.baseline.json meter-report.json --max-increase 5%`.
+
+Measure the baseline and the head on the same network. When both reports name a network and they differ, `meter diff` prints a warning, because the numbers are not comparable. It does not change the exit code.
 3. If a change is meant to cost more, regenerate the baseline in the same pull request so the reviewer can see both the code change and the new numbers.
 
 Reports store a redacted `rpcUrl`: credentials, path, query and fragment are replaced, so `https://rpc.example/v1/KEY` is saved as `https://rpc.example/***`. The hostname is kept. If your provider puts a key in the hostname, do not commit the report. Reports made before this change may still contain the full URL.
