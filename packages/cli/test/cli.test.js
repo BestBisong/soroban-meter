@@ -179,3 +179,11 @@ test('diff --markdown does not double a repeated metric', async () => {
   const twice = await run([...args, '--metrics', 'cpuInsns, minResourceFee,cpuInsns']);
   assert.equal(twice.out, once.out);
 });
+
+test('diff rejects an unknown metric even when it is repeated', async () => {
+  for (const metrics of ['bogus,bogus', 'cpuInsns,bogus,cpuInsns']) {
+    const { code, err } = await run(['diff', 'fixtures/sample-report.json', 'fixtures/sample-report-head.json', '--metrics', metrics]);
+    assert.equal(code, 2, metrics);
+    assert.match(err, /--metrics must be a comma-separated list/);
+  }
+});
