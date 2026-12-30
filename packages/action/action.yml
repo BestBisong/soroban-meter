@@ -51,7 +51,8 @@ runs:
       run: |
         node "$METER" diff "$BASELINE" meter-report.json --max-increase "$MAX_INCREASE" --markdown | tee -a "$GITHUB_STEP_SUMMARY"
     - name: Check capacity
-      if: ${{ inputs.capacity != '' }}
+      # !cancelled(): a regression in the comparison should not hide the capacity result.
+      if: ${{ !cancelled() && inputs.capacity != '' }}
       shell: bash
       env:
         CAPACITY: ${{ inputs.capacity }}
