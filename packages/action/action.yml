@@ -55,6 +55,9 @@ runs:
       shell: bash
       env:
         CAPACITY: ${{ inputs.capacity }}
+        RPC_URL: ${{ inputs.rpc-url }}
         METER: ${{ github.action_path }}/../cli/bin/meter.js
       run: |
-        node "$METER" capacity "$CAPACITY"
+        args=()
+        if [ -n "$RPC_URL" ]; then args+=(--rpc-url "$RPC_URL"); fi
+        node "$METER" capacity "$CAPACITY" "${args[@]}"
