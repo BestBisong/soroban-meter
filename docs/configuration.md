@@ -41,7 +41,7 @@ stellar contract invoke --id <CONTRACT_ID> --source <IDENTITY> --network testnet
 | `meter diff <base.json> <head.json>` | `--max-increase 5%` (default), `--metrics cpuInsns,minResourceFee` (default), `--markdown` |
 | `meter capacity <capacity.json>` | `--network`, `--rpc-url`, `--json`. The file is described in [capacity testing](capacity.md). |
 
-Valid metrics: `cpuInsns`, `memBytes`, `readBytes`, `writeBytes`, `readOnlyEntries`, `readWriteEntries`, `eventBytes`, `minResourceFee`.
+Valid metrics: `cpuInsns`, `memBytes`, `readBytes`, `writeBytes`, `readOnlyEntries`, `readWriteEntries`, `eventBytes`, `minResourceFee`. A metric listed more than once is compared once, in the order it first appears.
 
 ## Exit codes
 

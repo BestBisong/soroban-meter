@@ -26,10 +26,12 @@ export function parseThreshold(input) {
 export function diffReports(base, head, {
   maxIncreasePct = 5,
   minDelta = 0,
-  metrics = ['cpuInsns', 'minResourceFee'],
+  metrics: requestedMetrics = ['cpuInsns', 'minResourceFee'],
 } = {}) {
   validateReport(base);
   validateReport(head);
+  // Library callers can pass a list with repeats too; keep the first of each.
+  const metrics = [...new Set(requestedMetrics)];
 
   const thresholds = resolveThresholds(maxIncreasePct, metrics);
   if (!isNonNegativeNumber(minDelta)) {

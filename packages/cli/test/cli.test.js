@@ -164,3 +164,26 @@ test('run fails with exit code 2 before any RPC call when the --out directory do
   assert.match(err, /missing[\\/]dir/);
   assert.equal(calls, 0);
 });
+
+test('diff compares a repeated metric once', async () => {
+  const args = ['diff', 'fixtures/sample-report.json', 'fixtures/sample-report-head.json'];
+  const once = await run([...args, '--metrics', 'cpuInsns']);
+  const twice = await run([...args, '--metrics', 'cpuInsns,cpuInsns']);
+  assert.equal(twice.code, once.code);
+  assert.equal(twice.out, once.out);
+});
+
+test('diff --markdown does not double a repeated metric', async () => {
+  const args = ['diff', 'fixtures/sample-report.json', 'fixtures/sample-report-head.json', '--markdown', '--max-increase', '0%'];
+  const once = await run([...args, '--metrics', 'cpuInsns,minResourceFee']);
+  const twice = await run([...args, '--metrics', 'cpuInsns, minResourceFee,cpuInsns']);
+  assert.equal(twice.out, once.out);
+});
+
+test('diff rejects an unknown metric even when it is repeated', async () => {
+  for (const metrics of ['bogus,bogus', 'cpuInsns,bogus,cpuInsns']) {
+    const { code, err } = await run(['diff', 'fixtures/sample-report.json', 'fixtures/sample-report-head.json', '--metrics', metrics]);
+    assert.equal(code, 2, metrics);
+    assert.match(err, /--metrics must be a comma-separated list/);
+  }
+});

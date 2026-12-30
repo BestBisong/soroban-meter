@@ -78,7 +78,8 @@ export async function diffCommand(args, io) {
   } catch (error) {
     throw new UsageError(error.message);
   }
-  const metrics = values.metrics.split(',').map((m) => m.trim()).filter(Boolean);
+  // A metric given twice is compared once, in the order it was first given.
+  const metrics = [...new Set(values.metrics.split(',').map((m) => m.trim()).filter(Boolean))];
   const unknown = metrics.filter((m) => !METRICS.includes(m));
   if (metrics.length === 0 || unknown.length > 0) {
     throw new UsageError(`--metrics must be a comma-separated list of: ${METRICS.join(', ')}`);
