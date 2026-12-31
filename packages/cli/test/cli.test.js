@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -163,6 +163,35 @@ test('run fails with exit code 2 before any RPC call when the --out directory do
   assert.equal(code, 2);
   assert.match(err, /missing[\\/]dir/);
   assert.equal(calls, 0);
+});
+
+test('run fails with exit code 2 before any RPC call when --out is an existing directory', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'meter-'));
+  writeFileSync(join(dir, 's.json'), JSON.stringify({ scenarios: [{ name: 'a', transaction: 'AAAA' }] }));
+  mkdirSync(join(dir, 'out-dir'));
+  let calls = 0;
+  const recording = async () => { calls++; return okFetch(); };
+  const { code, err } = await run(['run', 's.json', '--out', 'out-dir', '--rpc-url', 'http://rpc.test'], {
+    cwd: dir,
+    fetchImpl: recording,
+  });
+  assert.equal(code, 2);
+  assert.match(err, /out-dir/);
+  assert.equal(calls, 0);
+});
+
+test('run overwrites an existing --out file', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'meter-'));
+  writeFileSync(join(dir, 's.json'), JSON.stringify({ scenarios: [{ name: 'a', transaction: 'AAAA' }] }));
+  writeFileSync(join(dir, 'report.json'), 'old content');
+  const { code } = await run(['run', 's.json', '--out', 'report.json', '--rpc-url', 'http://rpc.test'], {
+    cwd: dir,
+    fetchImpl: okFetch,
+  });
+  assert.equal(code, 0);
+  const report = JSON.parse(readFileSync(join(dir, 'report.json'), 'utf8'));
+  assert.equal(report.version, 1);
+  assert.equal(report.scenarios[0].name, 'a');
 });
 
 test('diff compares a repeated metric once', async () => {
