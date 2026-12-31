@@ -4,6 +4,7 @@ import {
   formatNumber,
   formatPct,
   renderDiffMarkdown,
+  renderReportHeader,
   renderReportMarkdown,
   renderReportTable,
   renderTable,
@@ -40,6 +41,20 @@ test('renderTable aligns columns', () => {
   assert.equal(out[1], '----  --');
   assert.equal(out[2], 'a      1');
   assert.equal(out[3], 'bbb   22');
+});
+
+test('renderReportHeader formats network and generation time, omits missing fields, and never prints rpcUrl', () => {
+  assert.equal(
+    renderReportHeader({
+      network: 'testnet',
+      generatedAt: '2026-01-01T00:00:00.000Z',
+      rpcUrl: 'https://rpc.example.com/secret-key',
+    }),
+    'network: testnet | generated: 2026-01-01T00:00:00.000Z',
+  );
+  assert.equal(renderReportHeader({ network: 'testnet', generatedAt: null }), 'network: testnet');
+  assert.equal(renderReportHeader({ network: undefined, generatedAt: '2026-01-01T00:00:00.000Z' }), 'generated: 2026-01-01T00:00:00.000Z');
+  assert.equal(renderReportHeader({ network: null, generatedAt: undefined, rpcUrl: 'https://secret.rpc' }), '');
 });
 
 test('renderReportTable lists every scenario and failures', () => {

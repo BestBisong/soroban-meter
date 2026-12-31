@@ -1,7 +1,7 @@
 import { parseArgs } from 'node:util';
 import { resolve } from 'node:path';
 import { validateReport } from '@soroban-meter/core';
-import { renderReportMarkdown, renderReportTable } from '@soroban-meter/report';
+import { renderReportHeader, renderReportMarkdown, renderReportTable } from '@soroban-meter/report';
 import { UsageError } from '../errors.js';
 import { readJson } from '../io.js';
 
@@ -22,6 +22,12 @@ export async function showCommand(args, io) {
     if (error instanceof UsageError) throw error;
     throw new UsageError(`${path}: ${error.message}`);
   }
-  io.stdout.write(parsed.values.markdown ? renderReportMarkdown(report) : `${renderReportTable(report)}\n`);
+  if (parsed.values.markdown) {
+    io.stdout.write(renderReportMarkdown(report));
+  } else {
+    const header = renderReportHeader(report);
+    const table = renderReportTable(report);
+    io.stdout.write(header ? `${header}\n${table}\n` : `${table}\n`);
+  }
   return 0;
 }
