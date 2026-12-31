@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -39,14 +39,41 @@ const okFetch = async () => ({
 test('show prints the sample report', async () => {
   const { code, out } = await run(['show', 'fixtures/sample-report.json']);
   assert.equal(code, 0);
+  const firstLine = out.split('\n')[0];
+  assert.equal(firstLine, 'network: testnet | generated: 2026-01-01T00:00:00.000Z');
+  assert.doesNotMatch(out, /soroban-testnet\.stellar\.org/);
   assert.match(out, /token\.transfer/);
   assert.match(out, /1,635,562/);
+});
+
+test('show omits missing header fields and never prints rpcUrl', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'meter-'));
+  const baseScenario = { name: 'a', ok: true, error: null, cpuInsns: 100, memBytes: null, readBytes: 1, writeBytes: 2, minResourceFee: 50 };
+
+  writeFileSync(
+    join(dir, 'network-only.json'),
+    JSON.stringify({ version: 1, network: 'testnet', rpcUrl: 'https://rpc.test/?api_key=SECRET123', scenarios: [baseScenario] }),
+  );
+  const netOnly = await run(['show', 'network-only.json'], { cwd: dir });
+  assert.equal(netOnly.code, 0);
+  assert.equal(netOnly.out.split('\n')[0], 'network: testnet');
+  assert.doesNotMatch(netOnly.out, /undefined|null|SECRET123|rpc\.test/);
+
+  writeFileSync(
+    join(dir, 'neither.json'),
+    JSON.stringify({ version: 1, network: null, rpcUrl: 'https://rpc.test/?api_key=SECRET123', scenarios: [baseScenario] }),
+  );
+  const neither = await run(['show', 'neither.json'], { cwd: dir });
+  assert.equal(neither.code, 0);
+  assert.match(neither.out, /^scenario\s+/);
+  assert.doesNotMatch(neither.out, /undefined|null|SECRET123|rpc\.test/);
 });
 
 test('show --markdown prints a Markdown table', async () => {
   const { code, out } = await run(['show', 'fixtures/sample-report.json', '--markdown']);
   assert.equal(code, 0);
   assert.match(out, /^## soroban-meter report/);
+  assert.doesNotMatch(out, /network: testnet/);
 });
 
 test('diff exits 1 when a metric regresses past the threshold', async () => {
@@ -163,6 +190,35 @@ test('run fails with exit code 2 before any RPC call when the --out directory do
   assert.equal(code, 2);
   assert.match(err, /missing[\\/]dir/);
   assert.equal(calls, 0);
+});
+
+test('run fails with exit code 2 before any RPC call when --out is an existing directory', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'meter-'));
+  writeFileSync(join(dir, 's.json'), JSON.stringify({ scenarios: [{ name: 'a', transaction: 'AAAA' }] }));
+  mkdirSync(join(dir, 'out-dir'));
+  let calls = 0;
+  const recording = async () => { calls++; return okFetch(); };
+  const { code, err } = await run(['run', 's.json', '--out', 'out-dir', '--rpc-url', 'http://rpc.test'], {
+    cwd: dir,
+    fetchImpl: recording,
+  });
+  assert.equal(code, 2);
+  assert.match(err, /out-dir/);
+  assert.equal(calls, 0);
+});
+
+test('run overwrites an existing --out file', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'meter-'));
+  writeFileSync(join(dir, 's.json'), JSON.stringify({ scenarios: [{ name: 'a', transaction: 'AAAA' }] }));
+  writeFileSync(join(dir, 'report.json'), 'old content');
+  const { code } = await run(['run', 's.json', '--out', 'report.json', '--rpc-url', 'http://rpc.test'], {
+    cwd: dir,
+    fetchImpl: okFetch,
+  });
+  assert.equal(code, 0);
+  const report = JSON.parse(readFileSync(join(dir, 'report.json'), 'utf8'));
+  assert.equal(report.version, 1);
+  assert.equal(report.scenarios[0].name, 'a');
 });
 
 test('diff compares a repeated metric once', async () => {

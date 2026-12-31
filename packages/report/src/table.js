@@ -13,6 +13,22 @@ export function renderTable(headers, rows) {
   return [line(cells[0]), widths.map((w) => '-'.repeat(w)).join('  '), ...cells.slice(1).map(line)].join('\n');
 }
 
+/**
+ * Render a one-line header with the report's network and generation time.
+ * Missing fields are omitted, and `rpcUrl` is never included.
+ * @param {{ network?: string|null, generatedAt?: string|null }} report
+ */
+export function renderReportHeader(report) {
+  const parts = [];
+  if (typeof report?.network === 'string' && report.network.trim() !== '') {
+    parts.push(`network: ${report.network}`);
+  }
+  if (typeof report?.generatedAt === 'string' && report.generatedAt.trim() !== '') {
+    parts.push(`generated: ${report.generatedAt}`);
+  }
+  return parts.join(' | ');
+}
+
 /** @param {{ scenarios: object[] }} report */
 export function renderReportTable(report) {
   const headers = ['scenario', 'cpu insns', 'mem bytes', 'read bytes', 'write bytes', 'min fee (stroops)', 'status'];

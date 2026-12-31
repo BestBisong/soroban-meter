@@ -5,6 +5,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 ## [Unreleased]
 
 ### Added
+- `report`, `cli`: `renderReportHeader` formats a report's network and generation time (omitting missing fields and never printing `rpcUrl`), and `meter show` prints it above the plain-text table (#59).
 - `cli`: `meter build <spec.json>` writes a scenarios file by running `stellar contract invoke --build-only` for each entry, without a shell (#40).
 - `action`: a `capacity` input runs `meter capacity`, fails the job when a call no longer fits and writes the result to the job summary (#84).
 - `core`: `diffReports` returns `networks` and `networkMismatch`; `meter diff` and the Markdown diff warn when the reports come from different networks (#56).
@@ -13,6 +14,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - `action`: uses `actions/setup-node@v7` like the workflows, and Dependabot now checks `packages/action` every week (#112).
 
 ### Fixed
+- `cli`: `meter run` exits with code 2 before any RPC call when `--out` is an existing directory (#92).
 - `rpc`: throw `RpcError` when a JSON response parses to `null` or another non-object value (#98).
 - `cli`: `meter diff --metrics cpuInsns,cpuInsns` compared the metric twice and counted its regression twice; each metric is now compared once (#95).
 - `cli`: `meter run` checks `network`, `rpcUrl` and `instructionLeeway` in the scenarios file and exits with code 2 before any RPC call when one is wrong. The value of `rpcUrl` is not shown, because it can contain an API key (#96).

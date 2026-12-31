@@ -18,7 +18,7 @@ Full option and exit code reference: [configuration](configuration.md).
 | --- | --- |
 | `bin/meter.js` | Entry point; sets the exit code from `main()`. |
 | `src/main.js` | `main(argv, io)`: dispatch and error to exit code mapping. Takes streams, `fetch` and `cwd` as arguments so it can be tested in-process. |
-| `src/commands/run.js` | Simulate each scenario, write the report, print a table. Fails before simulating when the `--out` directory does not exist. |
+| `src/commands/run.js` | Simulate each scenario, write the report, print a table. Fails before simulating when the `--out` directory does not exist or `--out` is a directory. |
 | `src/commands/show.js` | Print a report. |
 | `src/commands/diff.js` | Compare two reports. |
 | `src/commands/build.js` | Build each scenario's transaction with `stellar contract invoke --build-only` and write a scenarios file. |

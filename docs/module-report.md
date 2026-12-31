@@ -7,6 +7,7 @@ Package `@soroban-meter/report` in `packages/report`. Renders data; never reads 
 | Export | Purpose |
 | --- | --- |
 | `renderTable(headers, rows)` | Aligned plain-text table. First column left-aligned, others right-aligned. |
+| `renderReportHeader(report)` | One-line plain-text header with `network` and `generatedAt` (omits missing fields, never prints `rpcUrl`). |
 | `renderReportTable(report)` | Plain-text table of a report. |
 | `renderReportMarkdown(report)` | Markdown table of a report. |
 | `renderDiffMarkdown(diff)` | Markdown summary of a `diffReports` result, for PR summaries. Scenario names and other table cells are escaped for Markdown. |
