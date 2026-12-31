@@ -180,7 +180,7 @@ A checked box is in a release unless it says otherwise. [ROADMAP.md](ROADMAP.md)
 
 ### Contributors
 
-Thank you to [@BestBisong](https://github.com/BestBisong), [@Dani-Google](https://github.com/Dani-Google), [@devchinon](https://github.com/devchinon), [@JosephOladele](https://github.com/JosephOladele), [@Mike008-Div](https://github.com/Mike008-Div) and [@Poda204](https://github.com/Poda204) for their merged work.
+Thank you to [@BestBisong](https://github.com/BestBisong), [@Codesmith313](https://github.com/Codesmith313), [@Dani-Google](https://github.com/Dani-Google), [@devchinon](https://github.com/devchinon), [@Fr0styBox](https://github.com/Fr0styBox), [@JosephOladele](https://github.com/JosephOladele), [@Mike008-Div](https://github.com/Mike008-Div), [@Poda204](https://github.com/Poda204), [@temmy-lang23](https://github.com/temmy-lang23), [@Vic-Soso](https://github.com/Vic-Soso) and [@WebDeveloper-Jose](https://github.com/WebDeveloper-Jose) for their merged work.
 
 ## License
 

@@ -1,5 +1,5 @@
 import { parseArgs } from 'node:util';
-import { existsSync, writeFileSync } from 'node:fs';
+import { existsSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { createReport, parseSimulation } from '@soroban-meter/core';
 import { redactUrl, resolveRpcUrl, simulateTransaction } from '@soroban-meter/rpc';
@@ -35,6 +35,9 @@ export async function runCommand(args, io) {
   const outPath = resolve(io.cwd, values.out ?? 'meter-report.json');
   if (!existsSync(dirname(outPath))) {
     throw new UsageError(`--out directory does not exist: ${dirname(outPath)}`);
+  }
+  if (existsSync(outPath) && statSync(outPath).isDirectory()) {
+    throw new UsageError(`--out path is a directory: ${outPath}`);
   }
 
   const config = loadScenarios(resolve(io.cwd, positionals[0]));
